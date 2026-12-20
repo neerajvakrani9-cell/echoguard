@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Assess suspicious messages, check recordings, and look up community phone reports.">
+  <title>EchoGuard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/community.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">EchoGuard</a>
+      <nav aria-label="Main navigation">
+        <a href="#text">Text</a>
+        <a href="#voice">Voice</a>
+        <a href="#community">Phone reports</a>
+        <a href="/about.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro">
+      <h1>Check a suspicious message or call</h1>
+      <p>Review the text, check a recording for signs of synthetic speech, or look up community reports. Verify important requests through a channel you trust.</p>
+    </div>
+    <div class="grid">
+      <section class="card" id="text" aria-labelledby="text-title">
+        <h2 id="text-title">Text scam assessment</h2>
+        <form id="text-form">
+          <label for="transcript">Message or transcript</label>
+          <p class="help" id="text-help">Paste up to 12,000 characters. Remove sensitive details first.</p>
+          <textarea id="transcript" rows="7" maxlength="12000" required aria-describedby="text-help text-status"></textarea>
+          <button id="text-submit" type="submit">Assess text</button>
+        </form>
+        <p id="text-status" class="status" role="status" aria-atomic="true"></p>
+        <div id="text-result" class="result" hidden></div>
+      </section>
+      <section class="card" id="voice" aria-labelledby="voice-title">
+        <h2 id="voice-title">Voice authenticity</h2>
+        <form id="voice-form">
+          <label for="recording">Recording</label>
+          <p class="help" id="audio-help">WAV, MP3, or M4A. Up to 10 MB and longer than 4 seconds, up to 120 seconds.</p>
+          <input id="recording" type="file" accept=".wav,.mp3,.m4a" required aria-describedby="audio-help voice-status">
+          <p class="help">Upload only recordings you have permission to send to DetectifAI.</p>
+          <button id="voice-submit" type="submit">Check recording</button>
+        </form>
+        <progress id="upload-progress" max="100" aria-label="Audio upload progress" hidden></progress>
+        <p id="voice-status" class="status" role="status" aria-atomic="true"></p>
+        <div id="voice-result" class="result" hidden></div>
+      </section>
+      <section class="card wide" id="community" aria-labelledby="community-title">
+        <h2 id="community-title">Community phone reports</h2>
+        <p>Reports are unverified. A number can be spoofed or reassigned.</p>
+        <div class="grid community-grid">
+          <div>
+            <h3>Look up a number</h3>
+            <form id="search-form">
+              <label for="search-phone">International phone number</label>
+              <input id="search-phone" type="tel" name="phone" placeholder="+1 202 555 0100" maxlength="40" required aria-describedby="phone-help search-status">
+              <p class="help" id="phone-help">Include + and the country code.</p>
+              <button type="submit">Look up</button>
+            </form>
+            <p id="search-status" class="status" role="status" aria-atomic="true"></p>
+            <div id="search-result" class="result" hidden></div>
+          </div>
+          <div>
+            <h3>Share an experience</h3>
+            <form id="report-form">
+              <label for="report-phone">International phone number</label>
+              <input id="report-phone" type="tel" name="phone" placeholder="+1 202 555 0100" maxlength="40" required aria-describedby="phone-help report-status">
+              <label for="category">Category</label>
+              <select id="category" name="category" required aria-describedby="category-status">
+                <option value="">Choose a category</option>
+              </select>
+              <p id="category-status" class="help status" role="status"></p>
+              <label for="description">Private description (optional)</label>
+              <textarea id="description" name="description" rows="3" maxlength="500" aria-describedby="description-help"></textarea>
+              <p id="description-help" class="help">Avoid names, account details, and other personal information.</p>
+              <label class="check"><input name="consent" type="checkbox" required> I agree to submit this experience for community reporting.</label>
+              <button type="submit">Submit report</button>
+            </form>
+            <p id="report-status" class="status" role="status" aria-atomic="true"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Request a review of reports about a number</summary>
+          <form id="review-form">
+            <label for="review-phone">International phone number</label>
+            <input id="review-phone" type="tel" name="phone" placeholder="+1 202 555 0100" maxlength="40" required aria-describedby="phone-help review-status">
+            <label for="review-reason">Reason</label>
+            <select id="review-reason" name="reason" required>
+              <option value="">Choose a reason</option>
+              <option value="misleading">Misleading information</option>
+              <option value="privacy">Privacy concern</option>
+              <option value="other">Other</option>
+            </select>
+            <button type="submit">Request review</button>
+          </form>
+          <p id="review-status" class="status" role="status" aria-atomic="true"></p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><a href="/about.html">Data use and limitations</a></footer>
+</body>
+</html>
