@@ -16,13 +16,17 @@ const app = createApp({
 });
 const server = app.listen(0, "127.0.0.1");
 await once(server, "listening");
+const screenshot = process.env.ECHOGUARD_TEST_SCREENSHOT;
 let browser;
+let page;
 try {
   browser = await chromium.launch({
     executablePath: process.env.BROWSER_EXECUTABLE || undefined,
     headless: true,
   });
-  const page = await browser.newPage();
+  // Axe opens a second page in the same context to finish its analysis.
+  const context = await browser.newContext();
+  page = await context.newPage();
   const url = "http://127.0.0.1:" + server.address().port;
   await page.goto(url);
   await page.getByLabel("Message or transcript").fill("Send your password immediately. <img src=x onerror=alert(1)> Send your OTP.");
@@ -63,10 +67,16 @@ try {
     assert.deepEqual(results.violations.map(({ id, nodes }) => ({ id, nodes: nodes.map(({ target }) => target) })), []);
   }
   console.log("Browser flows and automated accessibility checks passed at four widths.");
-  if (process.env.ECHOGUARD_TEST_SCREENSHOT) {
+  if (screenshot) {
     await page.reload();
-    await page.screenshot({ path: process.env.ECHOGUARD_TEST_SCREENSHOT, fullPage: true });
+    await page.screenshot({ path: screenshot, fullPage: true });
   }
+} catch (error) {
+  if (screenshot && page && !page.isClosed()) {
+    await page.screenshot({ path: screenshot, fullPage: true, timeout: 5000 })
+      .catch((cause) => console.warn("Could not capture the failing page.", cause));
+  }
+  throw error;
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.close(resolve));
